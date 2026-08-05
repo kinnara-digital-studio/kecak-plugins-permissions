@@ -50,10 +50,10 @@ public class ActivityPermission extends FormPermissionDefault implements PluginW
                 return nonAssignment;
             }
             assignment = workflowManager.getAssignmentByRecordId(recordId, null, null, null);
-            LogUtil.info(getClassName(), "assignment: " + assignment);
+            //LogUtil.info(getClassName(), "assignment activityId: " + (assignment != null ? assignment.getActivityId() : "null"));
         }
 
-        if (assignment == null) {
+        if (assignment == null || assignment.getProcessDefId() == null) {
             return nonAssignment;
         }
 
