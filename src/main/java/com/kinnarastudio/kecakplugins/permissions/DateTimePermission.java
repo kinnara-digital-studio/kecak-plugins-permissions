@@ -3,9 +3,6 @@ package com.kinnarastudio.kecakplugins.permissions;
 import com.kinnarastudio.commons.Try;
 import com.kinnarastudio.commons.jsonstream.JSONCollectors;
 import org.joget.apps.app.service.AppUtil;
-import org.joget.apps.form.model.FormPermission;
-import org.joget.apps.userview.model.Permission;
-import org.joget.apps.userview.model.UserviewAccessPermission;
 import org.joget.commons.util.LogUtil;
 import org.joget.plugin.base.PluginManager;
 import org.json.JSONArray;
@@ -51,8 +48,6 @@ public class DateTimePermission extends FormPermissionDefault {
         } else {
             dateTime = new Date();
         }
-
-        LogUtil.info(getClassName(), "dateTime [" + dateTime + "]");
 
         final String operator = getOperator();
 

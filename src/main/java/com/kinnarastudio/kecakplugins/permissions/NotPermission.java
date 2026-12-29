@@ -17,17 +17,18 @@ import java.util.ResourceBundle;
 public class NotPermission extends FormPermissionDefault {
     @Override
     public boolean isAuthorize() {
-        LogUtil.info(getClassName(), "isAuthorize element [" + getElement() + "]");
+        LogUtil.debug(getClassName(), "isAuthorize element [" + getElement() + "]");
 
         Permission plugin = Utilities.getPermissionObject(this, "permission");
         if(plugin != null) {
-            LogUtil.info(getClassName(), "isAuthorize plugin [" + plugin + "]");
+            LogUtil.debug(getClassName(), "isAuthorize plugin [" + plugin + "]");
 
 //            if(plugin instanceof FormPermission) {
 //                FormPermission formPermission = (FormPermission) plugin;
 //                formPermission.setElement(getElement());
 //                formPermission.setFormData(getFormData());
 //            }
+
             return !plugin.isAuthorize();
         }
 

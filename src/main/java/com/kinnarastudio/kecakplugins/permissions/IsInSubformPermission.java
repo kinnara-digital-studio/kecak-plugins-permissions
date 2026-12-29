@@ -15,18 +15,10 @@ public class IsInSubformPermission extends FormPermissionDefault {
 
     @Override
     public boolean isAuthorize() {
-        LogUtil.info(getClassName(), "isAuthorize element [" + getElement() + "]");
+        LogUtil.debug(getClassName(), "isAuthorize element [" + getElement() + "]");
         return Optional.ofNullable(getElement())
                 .map(FormUtil::findRootForm)
-                .map(f -> {
-                    LogUtil.info(getClassName(), "root form [" + f.getProperty("id") + "]");
-                    return f;
-                })
                 .map(Element::getParent)
-                .map(f -> {
-                    LogUtil.info(getClassName(), "element [" + f.getProperty("id") + "]");
-                    return f;
-                })
                 .isPresent();
     }
 
