@@ -3,9 +3,8 @@ package com.kinnarastudio.kecakplugins.permissions;
 import org.joget.apps.app.service.AppUtil;
 import org.joget.apps.form.model.Element;
 import org.joget.apps.form.model.FormData;
-import org.joget.apps.form.model.FormPermission;
 import org.joget.apps.form.service.FormUtil;
-import org.joget.apps.userview.model.UserviewPermission;
+import org.joget.apps.userview.model.Permission;
 import org.joget.plugin.base.PluginManager;
 import org.kecak.apps.form.model.FormPermissionDefault;
 
@@ -20,8 +19,8 @@ import java.util.ResourceBundle;
 public class EditablePermission extends FormPermissionDefault {
     @Override
     public boolean isAuthorize() {
-        UserviewPermission editabilityPermission = Utilities.getPermissionObject(this, "editabilityPermission");
-        UserviewPermission visibilityPermission = Utilities.getPermissionObject(this, "visibilityPermission");
+        Permission editabilityPermission = Utilities.getPermissionObject(this, "editabilityPermission");
+        Permission visibilityPermission = Utilities.getPermissionObject(this, "visibilityPermission");
 
         final boolean isEditable = (editabilityPermission == null || editabilityPermission.isAuthorize());
         final boolean readonlyLabel = "true".equalsIgnoreCase(getPropertyString(FormUtil.PROPERTY_READONLY_LABEL));
